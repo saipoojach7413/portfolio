@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Designer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fffbe6 0%, #ffe066 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 224, 102, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', Arial, sans-serif;
+            font-size: 5rem;
+            letter-spacing: 0.15em;
+            color: #222;
+            background: none;
+            -webkit-text-fill-color: unset;
+            text-shadow: 2px 2px 0 #ffd700, 4px 4px 0 #fffbe6;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #ffd700, #fffbe6);
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 224, 102, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Floating shapes */
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape1 {
+            top: 20%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            top: 60%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: #4ecdc4;
+            transform: rotate(45deg);
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            bottom: 20%;
+            left: 20%;
+            width: 120px;
+            height: 60px;
+            background: #45b7d1;
+            border-radius: 30px;
+            animation-delay: 4s;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background: linear-gradient(45deg, #ffd700, #fffbe6);
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.1);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-content h3 {
+            margin-bottom: 0.5rem;
+            color: #ff6b6b;
+        }
+
+        .portfolio-placeholder {
+            height: 250px;
+            background: linear-gradient(45deg, #fffbe6, #ffd700);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Instagram Section */
+        .instagram-section {
+            background: linear-gradient(45deg, #fffbe6, #ffd700);
+            color: #333;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instagram-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .instagram-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .instagram-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .instagram-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: rgba(255, 224, 102, 0.2);
+            border: 2px solid #ffd700;
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .instagram-button:hover {
+            background: #ffd700;
+            color: #fffbe6;
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(237, 220, 69, 0.926);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #615c40;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 224, 102, 0.1);
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 224, 102, 0.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ffd700, #fffbe6);
+            color: #333;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 224, 102, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #fffbe6);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Interactive hover effects */
+        .interactive-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1), transparent);
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar Photo */
+        .sidebar-photo {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            width: 120px;
+            height: 120px;
+            z-index: 1001;
+            background: #fffbe6;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px rgba(255, 224, 102, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-photo img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffd700;
+        }
+
+        /* Hover effect for sidebar photo */
+        .sidebar-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <div class="interactive-bg" id="interactiveBg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar Photo -->
+    <div class="sidebar-photo">
+        <img src="my pic.jpg" alt="Designer Photo">
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- SVG yellow shapes background -->
+        <svg class="hero-svg-bg" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,0 Q300,200 600,0 Q900,200 1200,0 L1200,600 L0,600 Z" fill="#ffe066" opacity="0.7"/>
+            <circle cx="200" cy="150" r="40" fill="#ffd700" opacity="0.8"/>
+            <rect x="900" y="80" width="70" height="70" rx="20" fill="#ffd700" opacity="0.7"/>
+            <path d="M1000,500 Q1050,550 1100,500" stroke="#ffd700" stroke-width="12" fill="none"/>
+            <path d="M300,500 Q350,550 400,500" stroke="#ffd700" stroke-width="12" fill="none"/>
+            <!-- Add more playful shapes as needed -->
+        </svg>
+        <div class="hero-content">
+            <h1>PORTFOLIO</h1>
+            <p style="font-size:1.5rem; color:#222; font-weight:bold;">Graphic Design</p>
+            <a href="#portfolio" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about">
+            <p> Hi, I’m Sai Pooja, a passionate beginner in graphic design. I specialize in creating clean, aesthetic, and impactful visuals using Canva. My focus is on delivering designs that not only look good but also connect with the audience emotionally.</p>
+
+<p> believe: “Talent grows when given an opportunity. Without a chance, how can I prove what I can create?”</p>
+
+<p> joining Bulwark Health, I aim to grow while adding value to your healthcare marketing through creative, professional, and trustworthy visuals.</p>
+           
+            
+            <div class="skills">
+                <span class="skill-tag">Canva Designer</span>
+                <span class="skill-tag">Adobe Creative Suite</span>
+                <span class="skill-tag">Branding</span>
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">Typography</span>
+                <span class="skill-tag">Digital Art</span>
+                <span class="skill-tag">Logo Design</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">My Work</h2>
+        <div class="portfolio-grid">
+<div class="portfolio-item" onclick="openModal('project1')">
+    <div class="portfolio-placeholder">
+        <!-- Replace placeholder with actual image -->
+        <img src="gruha.png" alt="Project 1" style="width: 100%; height:auto; margin-bottom: 1rem;">
+    </div>
+    <div class="portfolio-content">
+        <h3>Project Title 1</h3>
+        <p>Created in Canva with a festive and traditional theme for a Gruhapravesham (housewarming) puja. Used bright cultural elements like marigold garlands, banana plants, and symbolic illustrations of a couple with cows to depict rituals. A soft beige background with warm tones gives an auspicious feel, while bold Telugu typography highlights the event details. Icons were added for location and contact, and the layout emphasizes home delivery service.</p>
+    </div>
+</div>
+            <div class="portfolio-item" onclick="openModal('project2')">
+                <div class="portfolio-placeholder">
+                    <div class="portfolio-item" onclick="openModal('project2')">
+  <div class="portfolio-content">
+    <h3>Project Title 2</h3>
+    <!-- Replace placeholder with actual image -->
+    <img src="name.png" alt="Temple entrance illuminated by golden light, ornate architecture visible, Telugu text Sri Lakshmi Narasimha Puja Samagri and Ayurvedic with phone number 8309535195, warm and spiritual mood, surrounded by festive decorations" style="width: 100%; height: 250px; object-fit: cover; margin-bottom: 1rem;">
+  </div>
+</div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Project Title 2</h3>
+                    <p>Designed in Canva with a spiritual theme using warm orange–gold tones, bold Telugu typography, and temple imagery. The layout highlights key details like location and contact, creating a visually impactful poster for Shri Lakshmi Narasimha Puja Samagri & Ayurvedic services.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" onclick="openModal('project3')">
+                <div class="portfolio-placeholder">
+                    <div class="portfolio-item" onclick="openModal('project3')">
+  <div class="portfolio-content">
+    <h3>Project Title 3</h3>
+    <!-- Replace placeholder with actual image -->
+    <img src="agrabathi.png" alt="Temple entrance illuminated by golden light, ornate architecture visible, Telugu text Sri Lakshmi Narasimha Puja Samagri and Ayurvedic with phone number 8309535195, warm and spiritual mood, surrounded by festive decorations" style="width: 100%; height: 250px; object-fit: cover; margin-bottom: 1rem;">
+  </div>
+</div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Project Title 3</h3>
+                    <p>This poster was designed in Canva to promote puja samagri and ayurvedic essentials, using a soothing lavender floral background to convey peace and spirituality. Incense stick imagery with smoke effect was added to highlight the product, while bold yellow and white typography ensured readability. Icons for location and contact were included for clarity, creating a clean and culturally appealing design suitable for both social media and print promotion.</p>
+                </div>
+            </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section id="instagram">
+        <h2 class="section-title">Follow My Journey</h2>
+        <div class="instagram-section">
+            <div class="instagram-content">
+                <i class="fab fa-instagram instagram-icon"></i>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">sri_laxminarashimha</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 1.5rem;">✨ All my latest work and creative process ✨</p>
+                <p style="margin-bottom: 2rem;">I share my design journey, behind-the-scenes content, and fresh creative work exclusively on Instagram. Follow me to see daily inspiration, work-in-progress shots, and finished projects!</p>
+                <a href="https://www.instagram.com/sri_laxminarashimha?igsh=MTZoZDU3MWZqYWpoNA==" target="_blank" class="instagram-button">
+                    <i class="fab fa-instagram"></i> Follow on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact">
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Ready to bring your vision to life? Let's create something amazing together!</p>
+            
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="project">Project Details</label>
+                    <textarea id="project" name="project" rows="5" placeholder="Tell me about your project..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Closing Quote -->
+    <div style="text-align:center; margin: 3rem 0; font-size:1.5rem; color:#fff; font-style:italic;">
+        “Great designs don’t come from experience alone, they come from fresh ideas, creativity, and the courage to start.”
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll indicator
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scrollIndicator').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-title').forEach(title => {
+            observer.observe(title);
+        });
+
+        // Interactive background
+        let mouseX = 0, mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            const circles = document.querySelectorAll('.bg-circle');
+            circles.forEach((circle, index) => {
+                const speed = (index + 1) * 0.1;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                circle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Create background circles
+        function createBackgroundCircles() {
+            const bg = document.getElementById('interactiveBg');
+            for (let i = 0; i < 5; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'bg-circle';
+                circle.style.width = Math.random() * 200 + 50 + 'px';
+                circle.style.height = circle.style.width;
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                bg.appendChild(circle);
+            }
+        }
+
+        createBackgroundCircles();
+
+        // Portfolio modal functionality
+        function openModal(projectId) {
+            // Create modal for project details
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; color: black; padding: 2rem; border-radius: 15px; max-width: 600px; margin: 2rem; position: relative;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: 1rem; right: 1rem; background: #ff6b6b; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">×</button>
+                    <h3 style="margin-bottom: 1rem; color: #333;">Upload Your Work Sample</h3>
+                    <p style="margin-bottom: 1rem; color: #666;">Replace this placeholder with your actual project image and details.</p>
+                    <input type="file" accept="image/*" style="margin-bottom: 1rem; width: 100%;">
+                    <textarea placeholder="Project description..." style="width: 100%; height: 100px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; resize: vertical;"></textarea>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            setTimeout(() => modal.style.opacity = '1', 10);
+            
+            // Close modal on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Contact form handling
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                btn.style.background = 'linear-gradient(45deg, #4ecdc4, #45b7d1)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.background = 'linear-gradient(45deg, #ffd700, #fffbe6)';
+                    e.target.reset();
+                }, 3000);
+            }, 2000);
+        }
+
+        // Add parallax effect to floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.1;
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add click ripple effect
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: fixed;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                pointer-events: none;
+                z-index: 1000;
+                left: ${e.clientX - 25}px;
+                top: ${e.clientY - 25}px;
+                width: 50px;
+                height: 50px;
+            `;
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth reveal animations for portfolio items
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const portfolioObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 200);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        portfolioItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'all 0.6s ease';
+            portfolioObserver.observe(item);
+        });
+    </script>
+</body>
+</html>
